@@ -10,10 +10,16 @@ The project detects Indonesian SMS spam that uses character-level obfuscation (l
 |---|---|
 | `01_Proposed_Model_Training.ipynb` | Corpus audit, template grouping, grouped train/val/test split, training augmentation, Char-CNN training, holdout test, augmentation ablation |
 | `02_Model_Comparison_Evaluation.ipynb` | 10-model benchmark, adversarial robustness suite, multi-seed stability, group-cluster bootstrap CIs, efficiency measurements |
-| `char_cnn_spam_model.keras` | Trained Char-CNN (restored best-validation-loss checkpoint) |
+| `char_cnn_spam_model.keras` | Trained Char-CNN (restored best-validation-loss checkpoint at Epoch 27) |
 | `tokenizer_char.pkl` | Deterministic character tokenizer (41-character vocabulary) |
+| `requirements.txt` | Pinned Python and library dependencies (`tensorflow==2.21.0`, `scikit-learn==1.6.1`, etc.) |
+| `split_manifest.csv` | Privacy-safe corpus split manifest (`msg_id`, `group_id`, `source_group`, `label`, `partition`, `outer_fold`; zero raw SMS text) |
+| `epoch_validation_log.csv` | Per-epoch training/validation accuracy and loss log across all 32 epochs |
+| `benchmark_holdout_results.csv` | Holdout benchmark metrics, confusion counts, and validation-tuned thresholds across all 10 models (`N = 51`) |
+| `paired_bootstrap_ci_all_models.csv` | 1,000-resample group-cluster bootstrap 95% confidence intervals and paired Delta-F1 vs. Char-CNN |
+| `hardware_latency_benchmark.csv` | End-to-end CPU inference latency, throughput, and static weight footprint measured on Intel Core i3-1115G4 (8 GB RAM) |
 
-Running the notebooks regenerates the remaining artifacts (split manifest, per-epoch validation log, per-message test predictions, benchmark and ablation tables).
+All verification tables and privacy-safe split manifests are committed directly in this repository; rerunning both notebooks reproduces them together with `test_predictions_manifest.csv`.
 
 ## Method summary
 
@@ -62,7 +68,7 @@ All random seeds are fixed (`SEED = 42`, `PYTHONHASHSEED`, `TF_DETERMINISTIC_OPS
 
 ## Data availability
 
-The SMS messages were collected from volunteers and an archive of categorized spam and contain personal information, so the raw corpus is **not redistributed**.
+The corpus (collected January–June 2026) combines 260 categorized Indonesian spam SMS collected by the second author and 132 SMS contributed voluntarily with informed consent by the first author's family, relatives, and friends (de-identified prior to modeling). To protect volunteer privacy, raw SMS messages are **not redistributed publicly**; anonymized metadata (`split_manifest.csv`) is provided here, and research-only access requests may be directed to the corresponding author.
 
 To rerun the notebooks on your own data, provide an Excel file `combined_dataset.xlsx` (sheet `Sheet1`) with columns:
 
@@ -103,4 +109,4 @@ Code: MIT. Model weights: for research use. (Replace with your preferred license
 
 ## Citation
 
-Citation information is withheld for double-blind review and will be added after acceptance.
+Novel Shiffa Octaviani, Shaufiah, and Diyas Puspandari, *"Detection of Obfuscated SMS Spam Using Character-Level Convolutional Neural Networks,"* School of Computing, Telkom University, 2026 (IJIES Manuscript ID 20267542, release tag `v1.0-ijies-rev2`).
