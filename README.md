@@ -105,7 +105,7 @@ print(model.predict(x))  # probability of SPAM; threshold 0.5
 
 ## License
 
-Code: MIT. Model weights: for research use. (Replace with your preferred license.)
+Code: MIT License. Trained model weights: for academic and non-commercial research use only.
 
 ## Citation
 
